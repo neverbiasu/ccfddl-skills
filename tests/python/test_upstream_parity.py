@@ -54,6 +54,7 @@ def official_open(data, now):
     return {
         row["id"]: row["deadline"].astimezone(timezone.utc)
         for row in process_conference_deadlines(conferences, now)
+        if row["deadline"] is not None
     }
 
 
